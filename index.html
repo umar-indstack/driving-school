@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DrivePro Academy | Professional Driving School</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Righteous&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins',sans-serif; background:#fff8f0; color:#1c1917; line-height:1.6; }
+
+header { background:#1c1917; color:white; position:sticky; top:0; z-index:1000; box-shadow:0 4px 20px rgba(0,0,0,0.2); }
+.header-main { max-width:1200px; margin:0 auto; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.logo { font-family:'Righteous',cursive; font-weight:400; font-size:28px; letter-spacing:1px; color:#f97316; }
+.nav-links { list-style:none; display:flex; gap:28px; }
+.nav-links a { color:white; text-decoration:none; font-weight:600; transition:color .3s; }
+.nav-links a:hover { color:#f97316; }
+.header-actions { display:flex; align-items:center; gap:12px; }
+.btn { padding:12px 24px; border-radius:12px; border:none; cursor:pointer; font-weight:700; text-decoration:none; transition:.3s; display:inline-block; }
+.btn-primary { background:#f97316; color:white; }
+.btn-primary:hover { background:#ea580c; transform:translateY(-2px); box-shadow:0 8px 20px rgba(249,115,22,0.3); }
+.btn-outline { background:transparent; color:#f97316; border:2px solid #f97316; }
+.btn-outline:hover { background:#f97316; color:white; }
+.mobile-menu-toggle { display:none; flex-direction:column; gap:5px; background:transparent; border:none; cursor:pointer; padding:5px; }
+.mobile-menu-toggle span { width:24px; height:2px; background:white; transition:.3s; }
+.mobile-menu-toggle.active span:nth-child(1){ transform:rotate(45deg) translate(6px,6px); }
+.mobile-menu-toggle.active span:nth-child(2){ opacity:0; }
+.mobile-menu-toggle.active span:nth-child(3){ transform:rotate(-45deg) translate(6px,-6px); }
+
+.hero { background:linear-gradient(135deg,#1c1917 0%,#292524 50%,#f97316 100%); color:white; padding:100px 20px; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; top:0; right:-100px; width:400px; height:400px; background:radial-gradient(circle, rgba(249,115,22,0.2) 0%, transparent 70%); border-radius:50%; }
+.hero-container { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; position:relative; z-index:1; }
+.hero h1 { font-size:56px; font-weight:800; margin-bottom:20px; line-height:1.1; }
+.hero p { font-size:18px; margin-bottom:30px; color:#fef3c7; }
+.hero-badges { display:flex; gap:12px; margin-bottom:30px; flex-wrap:wrap; }
+.badge { padding:8px 16px; border-radius:20px; background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); font-weight:700; font-size:13px; border:1px solid rgba(249,115,22,0.3); }
+.trial-form { background:white; color:#1c1917; padding:32px; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+.trial-form h3 { font-size:22px; font-weight:800; margin-bottom:20px; }
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-weight:700; font-size:13px; margin-bottom:6px; color:#374151; }
+.form-group input, .form-group select { width:100%; padding:12px; border:2px solid #e5e7eb; border-radius:10px; font-size:14px; }
+.form-group input:focus, .form-group select:focus { outline:none; border-color:#f97316; }
+
+.section { padding:80px 20px; }
+.section-header { text-align:center; margin-bottom:50px; }
+.section-title { font-family:'Righteous',cursive; font-size:48px; font-weight:400; margin-bottom:12px; color:#1c1917; }
+.section-subtitle { font-size:17px; color:#78716c; }
+
+.courses-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; }
+.course-card { background:white; border-radius:20px; padding:32px; box-shadow:0 8px 30px rgba(0,0,0,0.08); transition:transform .3s,box-shadow .3s; border-top:4px solid #f97316; position:relative; overflow:hidden; }
+.course-card::before { content:''; position:absolute; top:-30px; right:-30px; width:120px; height:120px; background:url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=300&q=80') center/cover; opacity:0.05; border-radius:50%; }
+.course-card:hover { transform:translateY(-8px); box-shadow:0 12px 40px rgba(0,0,0,0.12); }
+.course-badge { display:inline-block; padding:6px 12px; border-radius:20px; background:#fff7ed; color:#c2410c; font-weight:700; font-size:12px; margin-bottom:16px; }
+.course-card h3 { font-size:24px; font-weight:800; margin-bottom:12px; color:#1c1917; }
+.course-card p { color:#78716c; margin-bottom:20px; line-height:1.7; }
+.course-features { list-style:none; margin-bottom:24px; }
+.course-features li { padding:8px 0; color:#57534e; font-size:14px; display:flex; align-items:center; gap:10px; }
+.course-features li::before { content:'✓'; color:#f97316; font-weight:900; font-size:18px; }
+.course-price { font-size:32px; font-weight:900; color:#f97316; margin-bottom:20px; }
+.course-price span { font-size:16px; color:#78716c; font-weight:400; }
+
+.instructors { background:#fff7ed; }
+.instructors-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:32px; }
+.instructor-card { background:white; border-radius:20px; padding:32px; text-align:center; box-shadow:0 8px 30px rgba(0,0,0,0.08); }
+.instructor-avatar { width:120px; height:120px; border-radius:50%; background-size:cover; background-position:center; margin:0 auto 20px; border:4px solid #f97316; box-shadow:0 4px 15px rgba(249,115,22,0.3); }
+.instructor-avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.instructor-card h3 { font-size:22px; font-weight:800; margin-bottom:8px; color:#1c1917; }
+.instructor-card .role { color:#f97316; font-weight:700; margin-bottom:12px; }
+.instructor-card p { color:#78716c; font-size:14px; line-height:1.6; }
+.instructor-stats { display:flex; justify-content:center; gap:24px; margin-top:20px; padding-top:20px; border-top:1px solid #e5e7eb; }
+.instructor-stat { text-align:center; }
+.instructor-stat-number { font-size:24px; font-weight:900; color:#f97316; }
+.instructor-stat-label { font-size:12px; color:#78716c; }
+
+.why-choose { background:white; }
+.why-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:28px; }
+.why-card { text-align:center; padding:32px; }
+.why-icon { font-size:56px; margin-bottom:20px; }
+.why-card h3 { font-size:20px; font-weight:800; margin-bottom:12px; color:#1c1917; }
+.why-card p { color:#78716c; line-height:1.7; }
+
+.success-stories { background:#fff7ed; }
+.stories-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:28px; }
+.story-card { background:white; padding:32px; border-radius:20px; box-shadow:0 8px 30px rgba(0,0,0,0.08); }
+.story-header { display:flex; align-items:center; gap:16px; margin-bottom:20px; }
+.story-avatar { width:60px; height:60px; border-radius:50%; background-size:cover; background-position:center; background-color:#fef3c7; border:2px solid #f97316; }
+.story-avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.story-info h4 { font-weight:800; margin-bottom:4px; color:#1c1917; }
+.story-info p { font-size:14px; color:#78716c; }
+.story-text { color:#57534e; line-height:1.8; margin-bottom:16px; font-style:italic; }
+.story-result { display:flex; align-items:center; gap:8px; padding:12px; background:#fff7ed; border-radius:10px; }
+.story-result-icon { font-size:24px; }
+.story-result-text { font-weight:700; color:#c2410c; }
+
+.process { background:white; }
+.process-timeline { max-width:1000px; margin:0 auto; position:relative; }
+.process-timeline::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:4px; background:#f97316; transform:translateX(-50%); }
+.process-step { display:flex; margin-bottom:60px; position:relative; }
+.process-step:nth-child(even) { flex-direction:row-reverse; }
+.step-content { flex:1; padding:32px; background:#fff7ed; border-radius:16px; margin:0 40px; }
+.step-number { width:60px; height:60px; background:#f97316; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:900; position:absolute; left:50%; transform:translateX(-50%); z-index:1; border:4px solid white; }
+.step-content h3 { font-size:22px; font-weight:800; margin-bottom:10px; color:#1c1917; }
+.step-content p { color:#78716c; }
+
+.cta { background:linear-gradient(135deg,#f97316 0%,#ea580c 100%); color:white; text-align:center; padding:80px 20px; }
+.cta h2 { font-family:'Righteous',cursive; font-size:48px; margin-bottom:16px; }
+.cta p { font-size:18px; margin-bottom:30px; opacity:0.95; }
+
+footer { background:#1c1917; color:#d6d3d1; padding:60px 20px 30px; }
+.footer-content { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:40px; margin-bottom:40px; }
+.footer-section h4 { color:#f97316; margin-bottom:20px; font-weight:800; font-size:18px; }
+.footer-section p, .footer-section a { color:#d6d3d1; text-decoration:none; display:block; margin:8px 0; transition:color .3s; }
+.footer-section a:hover { color:white; }
+.footer-bottom { text-align:center; padding-top:30px; border-top:1px solid #292524; color:#78716c; }
+
+@media (max-width:900px){ 
+  .hero-container{ grid-template-columns:1fr; }
+  .process-timeline::before { left:30px; }
+  .process-step, .process-step:nth-child(even) { flex-direction:row; }
+  .step-number { left:30px; }
+  .step-content { margin-left:80px; margin-right:0; }
+}
+@media (max-width:768px){
+  .nav-links { position:fixed; top:70px; left:-100%; width:100%; background:#1c1917; flex-direction:column; padding:24px 20px; gap:12px; transition:left .3s; z-index:999; }
+  .nav-links.active{ left:0; }
+  .mobile-menu-toggle{ display:flex; }
+  .hero{ padding:60px 20px; }
+  .hero h1{ font-size:36px; }
+  .section{ padding:60px 20px; }
+  .section-title { font-size:36px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-main">
+    <div class="logo">🚦 DrivePro Academy</div>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#instructors">Instructors</a></li>
+        <li><a href="#stories">Success Stories</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="btn btn-primary" href="#courses">Enroll Now</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-container">
+    <div>
+      <h1>Learn to Drive Confidently</h1>
+      <p>Certified instructors, dual-control cars, and flexible schedules. Join thousands of successful drivers who learned with DrivePro Academy.</p>
+      <div class="hero-badges">
+        <span class="badge">✓ Beginner & Advanced</span>
+        <span class="badge">✓ Road Test Prep</span>
+        <span class="badge">✓ Pick-up & Drop</span>
+        <span class="badge">✓ 95% Pass Rate</span>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="#courses">View Courses</a>
+        <a class="btn btn-outline" href="#contact">Book Trial</a>
+      </div>
+    </div>
+    <div class="trial-form">
+      <h3>Book a Free Trial Lesson</h3>
+      <form onsubmit="event.preventDefault(); alert('Trial lesson booked! Our instructor will contact you shortly.');">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="10-digit number" pattern="[0-9]{10}" required>
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" placeholder="Your area/city" required>
+        </div>
+        <div class="form-group">
+          <label>Experience Level</label>
+          <select required>
+            <option value="">Select level</option>
+            <option>Complete Beginner</option>
+            <option>Some Experience</option>
+            <option>Need Refresher</option>
+            <option>License Test Prep</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width:100%;">Book Free Trial</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="courses">
+  <div class="section-header">
+    <h2 class="section-title">Our Courses</h2>
+    <p class="section-subtitle">Structured programs tailored for every learner</p>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <span class="course-badge">Beginner</span>
+      <h3>Starter Pack</h3>
+      <p>Perfect for complete beginners. Learn the fundamentals of driving in a safe, controlled environment.</p>
+      <ul class="course-features">
+        <li>10 hours behind the wheel</li>
+        <li>Basic traffic rules & signs</li>
+        <li>Parking basics</li>
+        <li>City driving fundamentals</li>
+        <li>Certificate of completion</li>
+      </ul>
+      <div class="course-price">₹4,999<span> one-time</span></div>
+      <a class="btn btn-primary" href="#contact" style="width:100%; text-align:center; display:block;">Enroll Now</a>
+    </div>
+    <div class="course-card">
+      <span class="course-badge">Most Popular</span>
+      <h3>Standard Course</h3>
+      <p>Comprehensive training program covering all aspects of safe driving for everyday situations.</p>
+      <ul class="course-features">
+        <li>20 hours practice sessions</li>
+        <li>Hill starts & slopes</li>
+        <li>Parallel & reverse parking</li>
+        <li>Highway driving</li>
+        <li>Night driving basics</li>
+        <li>Mock test preparation</li>
+      </ul>
+      <div class="course-price">₹8,499<span> one-time</span></div>
+      <a class="btn btn-primary" href="#contact" style="width:100%; text-align:center; display:block;">Enroll Now</a>
+    </div>
+    <div class="course-card">
+      <span class="course-badge">Advanced</span>
+      <h3>Test Prep Course</h3>
+      <p>Intensive preparation for license test with mock exams and expert guidance.</p>
+      <ul class="course-features">
+        <li>15 hours focused training</li>
+        <li>Mock driving tests</li>
+        <li>Defensive driving techniques</li>
+        <li>Test route practice</li>
+        <li>Confidence building</li>
+        <li>Test day support</li>
+      </ul>
+      <div class="course-price">₹6,999<span> one-time</span></div>
+      <a class="btn btn-primary" href="#contact" style="width:100%; text-align:center; display:block;">Enroll Now</a>
+    </div>
+    <div class="course-card">
+      <span class="course-badge">Refresher</span>
+      <h3>Refresher Course</h3>
+      <p>Regain confidence and polish your skills with personalized coaching sessions.</p>
+      <ul class="course-features">
+        <li>5 hours personalized training</li>
+        <li>Focus on weak areas</li>
+        <li>City & highway practice</li>
+        <li>Parking techniques</li>
+        <li>Flexible scheduling</li>
+      </ul>
+      <div class="course-price">₹2,999<span> one-time</span></div>
+      <a class="btn btn-primary" href="#contact" style="width:100%; text-align:center; display:block;">Enroll Now</a>
+    </div>
+  </div>
+</section>
+
+<section class="section instructors" id="instructors">
+  <div class="section-header">
+    <h2 class="section-title">Meet Our Instructors</h2>
+    <p class="section-subtitle">Experienced, patient, and certified professionals</p>
+  </div>
+  <div class="instructors-grid">
+    <div class="instructor-card">
+      <div class="instructor-avatar">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt="Rajesh Kumar - Senior Instructor">
+      </div>
+      <h3>Rajesh Kumar</h3>
+      <div class="role">Senior Instructor</div>
+      <p>15+ years of experience teaching beginners and advanced drivers. Specializes in defensive driving and test preparation.</p>
+      <div class="instructor-stats">
+        <div class="instructor-stat">
+          <div class="instructor-stat-number">2,500+</div>
+          <div class="instructor-stat-label">Students</div>
+        </div>
+        <div class="instructor-stat">
+          <div class="instructor-stat-number">98%</div>
+          <div class="instructor-stat-label">Pass Rate</div>
+        </div>
+      </div>
+    </div>
+    <div class="instructor-card">
+      <div class="instructor-avatar">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" alt="Priya Sharma - Lead Instructor">
+      </div>
+      <h3>Priya Sharma</h3>
+      <div class="role">Lead Instructor</div>
+      <p>Expert in teaching nervous drivers and building confidence. Known for her patient approach and excellent communication skills.</p>
+      <div class="instructor-stats">
+        <div class="instructor-stat">
+          <div class="instructor-stat-number">1,800+</div>
+          <div class="instructor-stat-label">Students</div>
+        </div>
+        <div class="instructor-stat">
+          <div class="instructor-stat-number">96%</div>
+          <div class="instructor-stat-label">Pass Rate</div>
+        </div>
+      </div>
+    </div>
+    <div class="instructor-card">
+      <div class="instructor-avatar">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt="Amit Patel - Advanced Instructor">
+      </div>
+      <h3>Amit Patel</h3>
+      <div class="role">Advanced Instructor</div>
+      <p>Specializes in highway driving, night driving, and advanced maneuvers. Perfect for experienced learners seeking refinement.</p>
+      <div class="instructor-stats">
+        <div class="instructor-stat">
+          <div class="instructor-stat-number">1,200+</div>
+          <div class="instructor-stat-label">Students</div>
+        </div>
+        <div class="instructor-stat">
+          <div class="instructor-stat-number">99%</div>
+          <div class="instructor-stat-label">Pass Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section why-choose">
+  <div class="section-header">
+    <h2 class="section-title">Why Choose DrivePro</h2>
+    <p class="section-subtitle">The best learning experience for confident driving</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🎓</div>
+      <h3>Certified Instructors</h3>
+      <p>Government licensed trainers with 5+ years of experience and excellent track records.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚗</div>
+      <h3>Safe Vehicles</h3>
+      <p>Dual-control, fully insured cars with regular maintenance and safety checks.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⏰</div>
+      <h3>Flexible Slots</h3>
+      <p>Morning, evening, and weekend batches to fit your schedule perfectly.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚙</div>
+      <h3>Pick-up & Drop</h3>
+      <p>We pick you up and drop you back for every session at no extra cost.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📱</div>
+      <h3>Progress Tracking</h3>
+      <p>Track your progress with our app and get detailed feedback after each session.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✅</div>
+      <h3>95% Pass Rate</h3>
+      <p>Our proven teaching methods ensure high success rate in license tests.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section success-stories" id="stories">
+  <div class="section-header">
+    <h2 class="section-title">Success Stories</h2>
+    <p class="section-subtitle">Real experiences from our students</p>
+  </div>
+  <div class="stories-grid">
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt="Anjali Mehta">
+        </div>
+        <div class="story-info">
+          <h4>Anjali Mehta</h4>
+          <p>Complete Beginner</p>
+        </div>
+      </div>
+      <p class="story-text">"I was terrified of driving, but my instructor Priya was so patient and encouraging. The dual-control car made me feel safe, and now I drive confidently everywhere!"</p>
+      <div class="story-result">
+        <span class="story-result-icon">✅</span>
+        <span class="story-result-text">Passed test on first attempt</span>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="Rohit Kapoor">
+        </div>
+        <div class="story-info">
+          <h4>Rohit Kapoor</h4>
+          <p>Test Prep Student</p>
+        </div>
+      </div>
+      <p class="story-text">"The mock tests and test route practice were incredibly helpful. Rajesh's tips helped me pass with flying colors. Highly recommend DrivePro!"</p>
+      <div class="story-result">
+        <span class="story-result-icon">🏆</span>
+        <span class="story-result-text">Scored 95% in test</span>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="story-header">
+        <div class="story-avatar">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt="Vikram Singh">
+        </div>
+        <div class="story-info">
+          <h4>Vikram Singh</h4>
+          <p>Refresher Course</p>
+        </div>
+      </div>
+      <p class="story-text">"After 10 years without driving, I needed a refresher. The personalized approach helped me regain confidence quickly. Great instructors and flexible timing!"</p>
+      <div class="story-result">
+        <span class="story-result-icon">🎯</span>
+        <span class="story-result-text">Back on the road confidently</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section process">
+  <div class="section-header">
+    <h2 class="section-title">Learning Journey</h2>
+    <p class="section-subtitle">Your path to becoming a confident driver</p>
+  </div>
+  <div class="process-timeline">
+    <div class="process-step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h3>Free Trial Lesson</h3>
+        <p>Experience our teaching style with a complimentary trial session. No commitment required.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h3>Course Selection</h3>
+        <p>Choose the course that matches your experience level and learning goals.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h3>Structured Learning</h3>
+        <p>Follow our proven curriculum with hands-on practice and theory sessions.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h3>Mock Tests</h3>
+        <p>Practice with realistic mock tests to build confidence for the actual exam.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h3>License Test</h3>
+        <p>Take your test with confidence. We provide support and guidance throughout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <h2>Ready to Start Driving?</h2>
+  <p>Book your free trial lesson today and take the first step towards confident driving</p>
+  <a class="btn btn-primary" href="tel:+911800XXXXXX" style="background:white; color:#f97316; font-size:18px; padding:16px 32px;">Call: 1800-XXX-XXXX</a>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>DrivePro Academy</h4>
+      <p>Helping new drivers become confident on the road with expert instruction, safe vehicles, and proven teaching methods.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Courses</h4>
+      <a href="#courses">All Courses</a>
+      <a href="#courses">Beginner Course</a>
+      <a href="#courses">Test Prep</a>
+      <a href="#courses">Refresher Course</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>📞 +91 1800-XXX-XXXX</p>
+      <p>✉️ info@drivepro.in</p>
+      <p>📍 Pune, Maharashtra, India</p>
+    </div>
+    <div class="footer-section">
+      <h4>Operating Hours</h4>
+      <p>Mon-Sun: 7 AM - 9 PM</p>
+      <p>Weekend batches available</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 DrivePro Academy. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const toggle=document.getElementById('mobileMenuToggle');
+  const nav=document.getElementById('navLinks');
+  if(toggle && nav){
+    toggle.addEventListener('click',()=>{toggle.classList.toggle('active');nav.classList.toggle('active');});
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle.classList.remove('active');nav.classList.remove('active');}));
+  }
+});
+</script>
+</body>
+</html>
